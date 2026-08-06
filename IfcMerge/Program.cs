@@ -32,7 +32,9 @@ namespace IfcMerge
 
         static void Run(Options opts)
         {
-            Console.WriteLine($"DLM.IFC.Merge V.{AsmblyVer}");
+            Console.WriteLine($"DLM.IFC.Merge V.{AsmblyVer} 2025 - {DateTime.Now.Year}");
+            Console.WriteLine($"Daniel Lins Maciel");
+            Console.WriteLine($"daniel.maciel@medabil.com.br");
             var valid = opts.Validate();
             if (!valid)
                 return;

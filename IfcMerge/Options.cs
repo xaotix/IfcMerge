@@ -12,10 +12,10 @@ namespace IfcMerge
         [Option('o', "OutputFile", Required = false, HelpText = "Nome do arquivo de destino. Não deve estar na mesma pasta.")]
         public string OutputFile { get; set; } = "";
 
-        [Option("RetainOwner", HelpText = "retains OwnerHistory ifnormation from the original file, where possible.")]
+        [Option("RetainOwner", HelpText = "mantém os campos OwnerHistory dos modelos de origem (se possível).")]
         public bool RetainOwner { get; set; } = false;
 
-        [Option("RetainSpatial", HelpText = "retains space hierarchy objects from the original files, even if they share the same name of others in the merged set.")]
+        [Option("RetainSpatial", HelpText = "mantém a hierarquia espacial dos modelos de origem (se possível).")]
         public bool RetainSpatial { get; set; } = false;
 
     }

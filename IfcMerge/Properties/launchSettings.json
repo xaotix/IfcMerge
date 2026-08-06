@@ -1,8 +1,7 @@
 {
   "profiles": {
     "Merge set 1": {
-      "commandName": "Project",
-      "commandLineArgs": "-i \"D:\\Área de Trabalho\\2011\" -o \"Set1.ifc\""
+      "commandName": "Project"
     },
     "Merge set 2": {
       "commandName": "Project",
