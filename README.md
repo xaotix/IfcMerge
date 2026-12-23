@@ -35,7 +35,6 @@ In case models don't share the same units the resulting file would present incor
 - v1.2 - Added feature to read files to merge from a file with `txt` extension.
 - v1.1 - Initial public release
 
-
 ## Todo
 
 - [ ] Managed project of different units
