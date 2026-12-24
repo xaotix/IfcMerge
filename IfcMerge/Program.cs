@@ -1,4 +1,3 @@
-﻿using CommandLine;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,14 +8,27 @@ namespace IfcMerge
     {
         public static int Main(string[] args)
         {
-            var t = Parser.Default.ParseArguments<Options>(args)
-                .WithParsed(Run)
-                .WithNotParsed(HandleParseError);
-            return t.Tag switch
+            if (args.Length > 0 && args[0] == "--version")
             {
-                ParserResultType.Parsed => 0,
-                _ => 1,
-            };
+                Console.WriteLine($"DLM.IFC.Merge {AsmblyVer}");
+                return 1;
+            }
+
+            var erros = new List<string>();
+            var ajuda = args.Length > 0 && (args[0] == "--help" || args[0] == "help");
+            var opcoes = ajuda ? null : Options.Ler(args, erros);
+            if (opcoes == null)
+            {
+                foreach (var erro in erros)
+                {
+                    Console.Error.WriteLine(erro);
+                }
+                Console.Error.WriteLine(Options.Ajuda);
+                return 1;
+            }
+
+            Run(opcoes);
+            return 0;
         }
 
         static string AsmblyVer
@@ -66,7 +78,7 @@ namespace IfcMerge
                     }
                     else
                     {
-                        Console.WriteLine($"Arquivo inválido: ${inFile}");
+                        Console.WriteLine($"Arquivo inv�lido: ${inFile}");
                     }
                 }
                 else
@@ -78,40 +90,6 @@ namespace IfcMerge
             Console.WriteLine($"{builder.processed} arquivos unidos. Criando IFC...");
             var file = builder.SaveIfcModel();
             Console.WriteLine($"Criando arquivo IFC... {file.FullName}");
-        }
-
-        static void HandleParseError(IEnumerable<Error> errs)
-        {
-            //handle errors etc
-            foreach (var err in errs)
-            {
-
-                switch (err)
-                {
-                    case VersionRequestedError _:
-                    case HelpRequestedError _:
-                        break;
-
-                    case MissingRequiredOptionError missing:
-                        Console.WriteLine($"Faltando dados mínimos para rodar, input: --{missing.NameInfo.LongName}");
-                        break;
-
-                    case MissingValueOptionError missing:
-                        Console.WriteLine($"Faltando dados mínimos para rodar, input: --{missing.NameInfo.LongName}");
-                        break;
-
-
-                    default:
-                        Console.Error.WriteLine(err);
-
-                        break;
-
-                }
-                if (err.StopsProcessing)
-                {
-                    break;
-                }
-            }
         }
     }
 }
